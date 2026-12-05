@@ -19,6 +19,7 @@ services:
     restart: unless-stopped
   mlflow:
     <<: *image
+    healthcheck: {disable: true}   # the image check targets the API on :8000
     command: >
       mlflow server --host 0.0.0.0 --port 5000 --workers 1
       --backend-store-uri sqlite:////state/mlflow.db
@@ -34,6 +35,7 @@ services:
   mock:   # local stand-in for the instructor API (profile "mock" only)
     <<: *image
     profiles: [mock]
+    healthcheck: {disable: true}   # the image check targets the API on :8000
     command: python tools/mock_server.py
     environment:
       MOCK_EVENT_SECONDS: "15"
