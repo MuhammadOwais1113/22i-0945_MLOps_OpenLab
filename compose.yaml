@@ -1,0 +1,72 @@
+name: nvda
+x-image: &image
+  image: nvda-service:local
+  build: .
+services:
+  app:
+    <<: *image
+    env_file: .env
+    environment:
+      STATE_PATH: /state
+      SLACK_WEBHOOK_URL: ""   # only Alertmanager needs the webhook
+    ports: ["8000:8000"]
+    volumes:
+      - ./data:/data:ro
+      - state:/state
+      - evidence:/evidence
+    restart: unless-stopped
+  mlflow:
+    <<: *image
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000 --workers 1
+      --backend-store-uri sqlite:////state/mlflow.db
+      --default-artifact-root file:///state/mlartifacts
+      --allowed-hosts localhost:5000,127.0.0.1:5000
+    ports: ["127.0.0.1:5000:5000"]
+    volumes: [state:/state]
+    depends_on:
+      app: {condition: service_healthy}
+    restart: unless-stopped
+  mock:   # local stand-in for the instructor API (profile "mock" only)
+    <<: *image
+    profiles: [mock]
+    command: python tools/mock_server.py
+    environment:
+      MOCK_EVENT_SECONDS: "15"
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    volumes:
+      - ./monitoring/prometheus:/etc/prometheus:ro
+      - prometheus:/prometheus
+    ports: ["127.0.0.1:9090:9090"]
+    restart: unless-stopped
+  alertmanager:
+    image: prom/alertmanager:v0.28.1
+    environment:
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
+    entrypoint:
+      - /bin/sh
+      - -c
+      - >
+        umask 077;
+        printf '%s' "$${SLACK_WEBHOOK_URL:-http://slack-not-configured.invalid}" > /tmp/slack_url;
+        exec /bin/alertmanager --config.file=/etc/alertmanager/alertmanager.yml --storage.path=/alertmanager
+    volumes:
+      - ./monitoring/alertmanager:/etc/alertmanager:ro
+      - alertmanager:/alertmanager
+    ports: ["127.0.0.1:9093:9093"]
+    restart: unless-stopped
+  grafana:
+    image: grafana/grafana:12.1.1
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana:/var/lib/grafana
+    ports: ["127.0.0.1:3000:3000"]
+    restart: unless-stopped
+volumes:
+  state:
+  evidence:
+  prometheus:
+  alertmanager:
+  grafana:
