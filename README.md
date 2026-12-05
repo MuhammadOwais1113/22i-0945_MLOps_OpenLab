@@ -177,4 +177,34 @@ kubectl apply -f k8s/nvda.yaml && kubectl scale deployment/nvda --replicas=3 && 
 - The serving model is the gated recipe refitted on all matured labels, not the exact gate object.
 - A single replica and a laptop host: sleep or network loss causes missed events.
 - If the data is unavailable or the latest 21 sessions contain a bad row, the service abstains.
-- No authentication on the local API; do not expose port 8000 publicly.
+- The API has no authentication and no HTTPS. All its routes are read-only; the demo deployment exposes
+  port 8000 publicly for a limited period only (section 14).
+
+## 14. Cloud deployment (Azure VM)
+
+Deployed on 2026-12-05 for a two-week demo. Record: `evidence/deployment/azure_vm.md`.
+
+| Item | Value |
+|---|---|
+| VM | Standard B2als_v2 (2 vCPU, 4 GB), Ubuntu 24.04, Central India |
+| Public API | `http://20.204.18.79:8000/health`, `/ready`, `/docs` |
+| Image | `ghcr.io/muhammadowais1113/22i-0945_mlops_openlab:sha-b967a0b4af4d` (built by CI) |
+| Mode | offline, no Slack webhook |
+| Open ports | 22 (SSH key only) and 8000; Grafana, MLflow, Prometheus listen on localhost only |
+
+Start or update on the server (building there timed out downloading from PyPI, so use the CI image):
+
+```bash
+git clone https://github.com/MuhammadOwais1113/22i-0945_MLOps_OpenLab.git app && cd app
+cp .env.example .env
+I=ghcr.io/muhammadowais1113/22i-0945_mlops_openlab:sha-b967a0b4af4d
+docker pull $I && docker tag $I nvda-service:local && docker compose up -d --no-build
+```
+
+Dashboard (Grafana, "NVDA Market Intelligence") through an SSH tunnel, then open `http://localhost:3000`:
+
+```bash
+ssh -i nvda-vm_key.pem -L 3000:localhost:3000 azureuser@20.204.18.79
+```
+
+For replay on the server, set the section 5 variables in `.env` and run `docker compose up -d --no-build`.

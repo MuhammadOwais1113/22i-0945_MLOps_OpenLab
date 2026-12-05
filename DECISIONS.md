@@ -79,3 +79,15 @@ Airflow (not required; one process is enough), a model server separate from the 
 ## Risks
 Small edge; laptop availability; instructor shifts unlike any calibrated period; retraining on a short
 new regime can be noisy, which is why the gate can reject it.
+
+## Deployment: single Azure VM running Docker Compose
+
+- Choice: one B2als_v2 VM in Central India, same compose file as local. Alternatives: keeping the laptop on
+  (sleep and network loss), or a managed container service (would need changes for volumes and sidecars).
+- Region: Sweden Central failed validation with the subscription's region policy (RequestDisallowedByAzure).
+- Exposure: only SSH and port 8000 are open; monitoring UIs stay on localhost and are reached by SSH tunnel.
+- Risks: no HTTPS or authentication on the read-only API; single replica; student credit.
+- Debugging: `docker compose up --build` on the VM failed twice, the second time with host networking,
+  because PyPI downloads timed out. Fix: run the image CI published for commit b967a0b with `--no-build`.
+  Root cause of the timeouts was not established.
+
