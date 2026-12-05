@@ -1,0 +1,31 @@
+# Bonus: offline-mode API deployment showing probes and scaling.
+# Replay mode must stay at ONE replica so each event has exactly one decision maker.
+#   minikube image load nvda-service:local && kubectl apply -f k8s/nvda.yaml
+#   kubectl scale deployment/nvda --replicas=3
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: nvda}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: nvda}}
+  template:
+    metadata: {labels: {app: nvda}}
+    spec:
+      containers:
+        - name: api
+          image: nvda-service:local
+          imagePullPolicy: Never
+          env:
+            - {name: ROLL_NO, value: "22i-0945"}
+            - {name: DATA_MODE, value: offline}
+          ports: [{containerPort: 8000}]
+          startupProbe: {httpGet: {path: /ready, port: 8000}, periodSeconds: 3, failureThreshold: 40}
+          readinessProbe: {httpGet: {path: /ready, port: 8000}, periodSeconds: 5}
+          livenessProbe: {httpGet: {path: /health, port: 8000}, periodSeconds: 10}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: nvda}
+spec:
+  selector: {app: nvda}
+  ports: [{port: 8000, targetPort: 8000}]
