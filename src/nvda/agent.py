@@ -32,7 +32,7 @@ class Agent:
         self.decisions.mkdir(parents=True, exist_ok=True)
         self.registry = Registry(cfg.state_path)
         self.evidence = Evidence(cfg)
-        self.tracker = tracker if tracker is not None else mlflow_tracker(cfg.state_path)
+        self.tracker = tracker if tracker is not None else mlflow_tracker(cfg.mlflow_path)
         self.sleep, self.background = sleep, background
         self.stop = threading.Event()
         self.retrain_thread = None

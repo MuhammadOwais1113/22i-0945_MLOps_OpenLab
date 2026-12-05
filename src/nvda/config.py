@@ -1,5 +1,6 @@
 """Environment configuration. Quality and drift thresholds are deliberately NOT here (frozen in code)."""
 import os
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -16,6 +17,14 @@ class Config:
     bars_limit: int
     evidence_path: Path
     state_path: Path
+    mlflow_path: Path
+
+
+def _namespace(get) -> str:
+    """Keep model, history and decisions per session so mock bars never reach another session."""
+    if get("DATA_MODE", "offline").lower() == "offline":
+        return "offline"
+    return "session-" + re.sub(r"[^A-Za-z0-9_.-]", "_", get("SESSION_ID"))
 
 
 def load_config(env=None) -> Config:
@@ -31,7 +40,8 @@ def load_config(env=None) -> Config:
         poll_seconds=float(get("POLL_SECONDS", "5")),
         bars_limit=int(get("BARS_LIMIT", "750")),
         evidence_path=Path(get("EVIDENCE_PATH", "/evidence")),
-        state_path=Path(get("STATE_PATH", "/state")),
+        state_path=Path(get("STATE_PATH", "/state")) / _namespace(get),
+        mlflow_path=Path(get("STATE_PATH", "/state")),
     )
     if not cfg.roll_no:
         raise ValueError("ROLL_NO is required")
