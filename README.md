@@ -1,14 +1,18 @@
 # NVDA Market Intelligence (22i-0945)
 
-## Live deployment
+## Instructor review
 
-| Link | Shows |
-|---|---|
-| **http://20.204.18.79:8000/docs** | Interactive API page |
-| http://20.204.18.79:8000/health | Service health and roll number |
-| http://20.204.18.79:8000/ready | Serving model version |
+**NVDA MLOps open lab · Roll number 22i-0945**
 
-Temporary demo on an Azure VM, offline mode, plain HTTP. Details in section 14.
+**Live (Azure):** [API page](http://20.204.18.79:8000/docs) · [Health](http://20.204.18.79:8000/health) · [Readiness](http://20.204.18.79:8000/ready) · [Agent status](http://20.204.18.79:8000/agent/status) · [Metrics](http://20.204.18.79:8000/metrics)
+
+[GitHub build and tests](https://github.com/MuhammadOwais1113/22i-0945_MLOps_OpenLab/actions/workflows/ci.yml) · [Azure deployment record](evidence/deployment/azure_vm.md) · [Mock replay traces](evidence/mock_e2e) · [Gate: promote and reject](evidence/gate_promote_and_reject.json)
+
+[Training lineage and MLflow runs](evidence/offline_lineage) · [Deployed model manifest](evidence/model_manifest.json) · [DVC cache](dvc_storage) · [Model results](#8-model-and-results)
+
+[Start, test and train](#2-commands) · [Decisions](DECISIONS.md) · [Plan](PLAN.md) · [AI log](prompts.jsonl) · [Submission manifest](submission.json) · [Individual exercise](challenge.md)
+
+The live service is a temporary demo in offline mode over plain HTTP (section 14).
 
 An unattended service that estimates, at each session close, the probability that NVIDIA (NVDA) closes
 higher on the next trading session. It submits one auditable prediction (or a justified abstention) per
