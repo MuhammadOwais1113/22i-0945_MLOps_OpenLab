@@ -14,6 +14,8 @@ services:
       - ./data:/data:ro
       - state:/state
       - evidence:/evidence
+    healthcheck:   # /ready: bootstrap training and its MLflow write are done before MLflow starts
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/ready')"]
     restart: unless-stopped
   mlflow:
     <<: *image
@@ -24,6 +26,8 @@ services:
       --allowed-hosts localhost:5000,127.0.0.1:5000
     ports: ["127.0.0.1:5000:5000"]
     volumes: [state:/state]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:5000/health')"]
     depends_on:
       app: {condition: service_healthy}
     restart: unless-stopped
@@ -33,6 +37,8 @@ services:
     command: python tools/mock_server.py
     environment:
       MOCK_EVENT_SECONDS: "15"
+    healthcheck:   # /openapi.json needs no token and does not advance the scenario
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:9000/openapi.json')"]
   prometheus:
     image: prom/prometheus:v3.5.0
     volumes:

@@ -61,6 +61,14 @@ Airflow (not required; one process is enough), a model server separate from the 
    test for the worse-than-incumbent rejection.
 3. Review of the demo flow showed mock bars would persist into the next session's history. State is now
    isolated per `SESSION_ID`.
+4. First Docker run: `mlflow` stayed unhealthy because it inherited the image healthcheck on port 8000
+   (connection refused, while `:5000/health` answered 200). `mock` shares the image and listens on 9000.
+   Gave both a healthcheck on their own port in `compose.yaml`.
+5. First Docker run: `mlflow` crashed once with `AttributeError: dimension_attributes` while migrating a
+   fresh SQLite database, then restarted. The log timestamps showed `app` (bootstrap training) migrating
+   the same file at the same time, because `mlflow` started as soon as `/health` answered. A single
+   process on a fresh database migrated cleanly. Compose now marks `app` healthy on `/ready`. Checked on
+   new volumes under a separate project name: 0 restarts, 0 migration errors.
 
 ## Risks
 Small edge; laptop availability; instructor shifts unlike any calibrated period; retraining on a short
