@@ -1,0 +1,36 @@
+{
+  "data_sha256": "6037638e0fd9636d2809a520d7210c8c74c55f47d76f0d87f249b85ff44acbd8",
+  "dvc_revision": "data-v2",
+  "mlflow_run_id": "e24d0ac590034591b7d0230fbbe2e7ef",
+  "model_path": "evidence/offline_lineage/models/nvda-v2.joblib",
+  "model_sha256": "bb3254c049dbe6246e2c2b64e499b91fd332943aa3ac1bbf21d8ba9d915df4db",
+  "model_version": "nvda-v2",
+  "trained_through": "2018-02-07",
+  "validation_metrics": {
+    "holdout": {
+      "accuracy": 0.5666666666666667,
+      "balanced_accuracy": 0.5,
+      "brier": 0.2401860152407142,
+      "log_loss": 0.6732207277147656,
+      "n": 60
+    },
+    "walk_forward": {
+      "baseline": {
+        "accuracy": 0.5466666666666666,
+        "balanced_accuracy": 0.49228029177207294,
+        "brier": 0.2494236111111111,
+        "log_loss": 0.6922329795970771,
+        "n": 600
+      },
+      "brier_skill": 0.013030901559788477,
+      "model": {
+        "accuracy": 0.5533333333333333,
+        "balanced_accuracy": 0.4966477975292396,
+        "brier": 0.24617339658803525,
+        "log_loss": 0.6855861974668546,
+        "n": 600
+      }
+    }
+  },
+  "note": "Offline lineage run on the DVC snapshots; the deployed service trains its own copy in the state volume."
+}

@@ -1,0 +1,148 @@
+{
+  "active": "nvda-v2",
+  "previous": [
+    "nvda-v1"
+  ],
+  "versions": {
+    "nvda-v1": {
+      "created_utc": "2026-12-05T05:28:35Z",
+      "data_sha256": "f4404ca2b68f25ca9bd912e40929be66902e9775da28a74a7da9012fd93cffab",
+      "file": "nvda-v1.joblib",
+      "gate": {
+        "baseline": {
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.4722222222222222,
+          "brier": 0.25325925925925924,
+          "log_loss": 0.6999742011973739,
+          "n": 60
+        },
+        "candidate": {
+          "accuracy": 0.6,
+          "balanced_accuracy": 0.5,
+          "brier": 0.23901276714850264,
+          "log_loss": 0.6709302319867624,
+          "n": 60
+        },
+        "candidate_on_incumbent_rows": null,
+        "checks": {
+          "enough_fit_rows": true,
+          "not_worse_than_baseline": true,
+          "not_worse_than_incumbent": true,
+          "probabilities_sane": true
+        },
+        "criteria": {
+          "holdout_rows": 60,
+          "max_brier_above_baseline": 0.003,
+          "max_brier_above_incumbent": 0.001,
+          "min_fit_rows": 250,
+          "probability_bounds": [
+            0.05,
+            0.95
+          ]
+        },
+        "incumbent": null,
+        "incumbent_comparison": "not_comparable_or_none",
+        "passed": true
+      },
+      "mlflow_run_id": "a1cd3d64d882476b97caced6a2df5977",
+      "replaces": null,
+      "sha256": "8ab2e120bf778bd6a396eb6cf56ea1666abc87f253d772a3d3eb3782600a1407",
+      "status": "promoted",
+      "trained_through": "2017-06-30",
+      "trigger": "manual",
+      "walk_forward": {
+        "baseline": {
+          "accuracy": 0.5183333333333333,
+          "balanced_accuracy": 0.48967853766151903,
+          "brier": 0.2514643518518519,
+          "log_loss": 0.6963121703813793,
+          "n": 600
+        },
+        "brier_skill": 0.016241916723387928,
+        "model": {
+          "accuracy": 0.5416666666666666,
+          "balanced_accuracy": 0.500303903471253,
+          "brier": 0.2473800887901734,
+          "log_loss": 0.6879945792978142,
+          "n": 600
+        }
+      }
+    },
+    "nvda-v2": {
+      "created_utc": "2026-12-05T05:28:40Z",
+      "data_sha256": "6037638e0fd9636d2809a520d7210c8c74c55f47d76f0d87f249b85ff44acbd8",
+      "file": "nvda-v2.joblib",
+      "gate": {
+        "baseline": {
+          "accuracy": 0.5666666666666667,
+          "balanced_accuracy": 0.5,
+          "brier": 0.2497546296296297,
+          "log_loss": 0.6929309301921139,
+          "n": 60
+        },
+        "candidate": {
+          "accuracy": 0.5666666666666667,
+          "balanced_accuracy": 0.5,
+          "brier": 0.2401860152407142,
+          "log_loss": 0.6732207277147656,
+          "n": 60
+        },
+        "candidate_on_incumbent_rows": {
+          "accuracy": 0.5666666666666667,
+          "balanced_accuracy": 0.5,
+          "brier": 0.2401860152407142,
+          "log_loss": 0.6732207277147656,
+          "n": 60
+        },
+        "checks": {
+          "enough_fit_rows": true,
+          "not_worse_than_baseline": true,
+          "not_worse_than_incumbent": true,
+          "probabilities_sane": true
+        },
+        "criteria": {
+          "holdout_rows": 60,
+          "max_brier_above_baseline": 0.003,
+          "max_brier_above_incumbent": 0.001,
+          "min_fit_rows": 250,
+          "probability_bounds": [
+            0.05,
+            0.95
+          ]
+        },
+        "incumbent": {
+          "accuracy": 0.5666666666666667,
+          "balanced_accuracy": 0.5,
+          "brier": 0.24024539036775747,
+          "log_loss": 0.6734143803526506,
+          "n": 60
+        },
+        "incumbent_comparison": "compared",
+        "passed": true
+      },
+      "mlflow_run_id": "e24d0ac590034591b7d0230fbbe2e7ef",
+      "replaces": "nvda-v1",
+      "sha256": "bb3254c049dbe6246e2c2b64e499b91fd332943aa3ac1bbf21d8ba9d915df4db",
+      "status": "promoted",
+      "trained_through": "2018-02-07",
+      "trigger": "manual",
+      "walk_forward": {
+        "baseline": {
+          "accuracy": 0.5466666666666666,
+          "balanced_accuracy": 0.49228029177207294,
+          "brier": 0.2494236111111111,
+          "log_loss": 0.6922329795970771,
+          "n": 600
+        },
+        "brier_skill": 0.013030901559788477,
+        "model": {
+          "accuracy": 0.5533333333333333,
+          "balanced_accuracy": 0.4966477975292396,
+          "brier": 0.24617339658803525,
+          "log_loss": 0.6855861974668546,
+          "n": 600
+        }
+      }
+    }
+  }
+}

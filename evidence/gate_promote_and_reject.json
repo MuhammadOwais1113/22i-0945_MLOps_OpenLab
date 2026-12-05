@@ -1,0 +1,102 @@
+[
+  {
+    "version": "nvda-v1",
+    "status": "promoted",
+    "trigger": "development_replay_through_2015-11-17",
+    "sha256": "ec0a348f23ffc8a5295f6fb95c381339ea3411000cfc64abf0588d614445dd02",
+    "trained_through": "2015-11-17",
+    "gate": {
+      "passed": true,
+      "checks": {
+        "enough_fit_rows": true,
+        "not_worse_than_baseline": true,
+        "not_worse_than_incumbent": true,
+        "probabilities_sane": true
+      },
+      "criteria": {
+        "min_fit_rows": 250,
+        "holdout_rows": 60,
+        "max_brier_above_baseline": 0.003,
+        "max_brier_above_incumbent": 0.001,
+        "probability_bounds": [
+          0.05,
+          0.95
+        ]
+      },
+      "candidate": {
+        "brier": 0.2473755047601435,
+        "accuracy": 0.5333333333333333,
+        "balanced_accuracy": 0.5257142857142857,
+        "log_loss": 0.6878894218079084,
+        "n": 60
+      },
+      "incumbent": null,
+      "baseline": {
+        "brier": 0.258175925925926,
+        "accuracy": 0.4666666666666667,
+        "balanced_accuracy": 0.4285714285714286,
+        "log_loss": 0.7098225572156099,
+        "n": 60
+      },
+      "candidate_on_incumbent_rows": null,
+      "incumbent_comparison": "not_comparable_or_none"
+    },
+    "serving_after": "nvda-v1"
+  },
+  {
+    "version": "nvda-v2",
+    "status": "rejected",
+    "trigger": "development_replay_through_2016-09-02",
+    "sha256": "dc98f1466bdc9a7488fbcd339506e4d00b3551c495ec206d04f2cbbb030c6a0a",
+    "trained_through": "2016-09-02",
+    "gate": {
+      "passed": false,
+      "checks": {
+        "enough_fit_rows": true,
+        "not_worse_than_baseline": false,
+        "not_worse_than_incumbent": true,
+        "probabilities_sane": true
+      },
+      "criteria": {
+        "min_fit_rows": 250,
+        "holdout_rows": 60,
+        "max_brier_above_baseline": 0.003,
+        "max_brier_above_incumbent": 0.001,
+        "probability_bounds": [
+          0.05,
+          0.95
+        ]
+      },
+      "candidate": {
+        "brier": 0.24559294954885905,
+        "accuracy": 0.6,
+        "balanced_accuracy": 0.49471210340775557,
+        "log_loss": 0.6843141841318406,
+        "n": 60
+      },
+      "incumbent": {
+        "brier": 0.25023001184156723,
+        "accuracy": 0.43333333333333335,
+        "balanced_accuracy": 0.4665099882491187,
+        "log_loss": 0.6936037581760206,
+        "n": 60
+      },
+      "baseline": {
+        "brier": 0.23996759259259265,
+        "accuracy": 0.6166666666666667,
+        "balanced_accuracy": 0.5,
+        "log_loss": 0.6738186785186749,
+        "n": 60
+      },
+      "candidate_on_incumbent_rows": {
+        "brier": 0.24559294954885905,
+        "accuracy": 0.6,
+        "balanced_accuracy": 0.49471210340775557,
+        "log_loss": 0.6843141841318406,
+        "n": 60
+      },
+      "incumbent_comparison": "compared"
+    },
+    "serving_after": "nvda-v1"
+  }
+]

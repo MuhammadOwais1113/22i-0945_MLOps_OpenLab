@@ -1,0 +1,30 @@
+cachedir: .pytest_cache
+rootdir: /home/claude/nvda
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.15.1, platformdirs-4.13.5, hydra-core-1.3.8
+collecting ... collected 21 items
+
+tests/test_agent.py::test_prediction_contract_and_no_duplicate_after_restart PASSED [  4%]
+tests/test_agent.py::test_transport_failure_retries_identical_payload PASSED [  9%]
+tests/test_agent.py::test_full_replay_abstains_on_bad_data_retrains_and_delivers_evidence PASSED [ 14%]
+tests/test_agent.py::test_student_endpoints PASSED                       [ 19%]
+tests/test_data.py::test_bad_rows_are_rejected[change0] PASSED           [ 23%]
+tests/test_data.py::test_bad_rows_are_rejected[change1] PASSED           [ 28%]
+tests/test_data.py::test_bad_rows_are_rejected[change2] PASSED           [ 33%]
+tests/test_data.py::test_bad_rows_are_rejected[change3] PASSED           [ 38%]
+tests/test_data.py::test_bad_rows_are_rejected[change4] PASSED           [ 42%]
+tests/test_data.py::test_bad_rows_are_rejected[change5] PASSED           [ 47%]
+tests/test_data.py::test_bad_rows_are_rejected[change6] PASSED           [ 52%]
+tests/test_data.py::test_duplicate_dates_are_not_trusted_and_zero_volume_is_allowed PASSED [ 57%]
+tests/test_data.py::test_canonical_hash_is_order_independent_and_none_for_nan PASSED [ 61%]
+tests/test_data.py::test_features_do_not_see_the_future PASSED           [ 66%]
+tests/test_data.py::test_labels_next_session_ties_down_last_unknown PASSED [ 71%]
+tests/test_data.py::test_replay_requires_credentials PASSED              [ 76%]
+tests/test_model.py::test_gate_promotes_then_rejects_and_keeps_incumbent PASSED [ 80%]
+tests/test_model.py::test_fallback_when_active_artifact_is_corrupt PASSED [ 85%]
+tests/test_model.py::test_insufficient_data_blocks_training PASSED       [ 90%]
+tests/test_model.py::test_drift_detects_volatility_shift PASSED          [ 95%]
+tests/test_model.py::test_gate_rejects_candidate_worse_than_incumbent PASSED [100%]
+
+============================== 21 passed in 3.67s ==============================
