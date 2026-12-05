@@ -1,0 +1,13 @@
+{
+  "roll_no": "22i-0945",
+  "repo_url": "https://github.com/MuhammadOwais1113/22i-0945_MLOps_OpenLab",
+  "plan_path": "PLAN.md",
+  "compose_path": "compose.yaml",
+  "test_command": "docker compose run --rm --no-deps app pytest -q -p no:cacheprovider",
+  "train_command": "docker compose exec app python -m nvda.cli train",
+  "evidence_path": "evidence",
+  "prompt_log_path": "prompts.jsonl",
+  "model_manifest_path": "evidence/model_manifest.json",
+  "ci_workflow_path": ".github/workflows/ci.yml",
+  "challenge_path": "challenge.md"
+}
