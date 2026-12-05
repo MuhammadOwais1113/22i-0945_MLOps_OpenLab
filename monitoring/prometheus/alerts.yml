@@ -1,0 +1,20 @@
+groups:
+  - name: nvda
+    rules:
+      - alert: NvdaDataQualityFailure
+        expr: nvda_data_quality_ok == 0 or increase(nvda_data_validation_failures_total[2m]) > 0
+        labels: {severity: warning}
+        annotations: {summary: "NVDA snapshot failed data validation"}
+      - alert: NvdaDriftDetected
+        expr: nvda_drift_detected == 1
+        labels: {severity: warning}
+        annotations: {summary: "NVDA drift or bias alert active; retraining requested"}
+      - alert: NvdaSubmissionFailures
+        expr: increase(nvda_submission_failures_total[2m]) > 0
+        labels: {severity: critical}
+        annotations: {summary: "Prediction submission attempts are failing"}
+      - alert: NvdaServiceDown
+        expr: up{job="nvda"} == 0
+        for: 30s
+        labels: {severity: critical}
+        annotations: {summary: "NVDA service is not being scraped"}
