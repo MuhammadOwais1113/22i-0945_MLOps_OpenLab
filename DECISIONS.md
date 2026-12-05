@@ -91,3 +91,9 @@ new regime can be noisy, which is why the gate can reject it.
   because PyPI downloads timed out. Fix: run the image CI published for commit b967a0b with `--no-build`.
   Root cause of the timeouts was not established.
 
+## Optional web console as a separate process
+
+- A browser form was added so connection values can be entered without shell access. It is a separate
+  service so the graded API and replay path are unchanged.
+- Risks: a public form could be abused, so it needs an access code of 12+ characters, accepts only HTTPS
+  market URLs and never stores the token. There is no rate limit; stop it when not in use.

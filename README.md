@@ -1,5 +1,15 @@
 # NVDA Market Intelligence (22i-0945)
 
+## Live deployment
+
+| Link | Shows |
+|---|---|
+| **http://20.204.18.79:8000/docs** | Interactive API page |
+| http://20.204.18.79:8000/health | Service health and roll number |
+| http://20.204.18.79:8000/ready | Serving model version |
+
+Temporary demo on an Azure VM, offline mode, plain HTTP. Details in section 14.
+
 An unattended service that estimates, at each session close, the probability that NVIDIA (NVDA) closes
 higher on the next trading session. It submits one auditable prediction (or a justified abstention) per
 event, monitors data quality and drift, retrains itself and promotes only candidates that pass a gate.
@@ -208,3 +218,22 @@ ssh -i nvda-vm_key.pem -L 3000:localhost:3000 azureuser@20.204.18.79
 ```
 
 For replay on the server, set the section 5 variables in `.env` and run `docker compose up -d --no-build`.
+
+## 15. Optional web console
+
+A form for starting a replay without editing `.env`: access code, market API base URL (HTTPS, no `/v1`),
+session ID and token. It shows agent state, drift, the latest prediction and the receipt. The graded
+path remains `.env` plus `docker compose up --build -d` (section 5).
+
+Set `CONSOLE_CODE` (12 or more characters) in `.env`, then:
+
+```bash
+docker compose -f compose.yaml -f compose.console.yaml up -d --no-build console   # http://localhost:8080
+```
+
+For public HTTPS also set `CONSOLE_DOMAIN` (a DNS name for the server), open ports 80 and 443, and run
+`docker compose -f compose.yaml -f compose.console.yaml --profile https up -d --no-build console https`.
+
+Limitations: the token is kept in memory only, so after a restart the form must be submitted again.
+The console has its own state and evidence volumes; its metrics are not in Prometheus or Grafana and it
+sends no Slack alerts. Run either the console or `DATA_MODE=replay`, never both for the same session.

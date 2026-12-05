@@ -1,0 +1,26 @@
+# Optional web console. Use with: docker compose -f compose.yaml -f compose.console.yaml up -d --no-build
+services:
+  console:
+    image: ${CONSOLE_IMAGE:-nvda-service:local}
+    command: python -m nvda.console
+    env_file: .env   # needs CONSOLE_CODE (12+ characters)
+    environment:
+      STATE_PATH: /state
+      SLACK_WEBHOOK_URL: ""
+    ports: ["127.0.0.1:8080:8080"]
+    volumes:
+      - ./data:/data:ro
+      - console_state:/state
+      - console_evidence:/evidence
+    restart: unless-stopped
+  https:   # public HTTPS in front of the console; needs a DNS name and ports 80/443 open
+    image: caddy:2
+    profiles: [https]
+    command: caddy reverse-proxy --from ${CONSOLE_DOMAIN:-localhost} --to console:8080
+    ports: ["80:80", "443:443"]
+    volumes: [caddy_data:/data]
+    restart: unless-stopped
+volumes:
+  console_state:
+  console_evidence:
+  caddy_data:
