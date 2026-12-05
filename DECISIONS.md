@@ -69,6 +69,9 @@ Airflow (not required; one process is enough), a model server separate from the 
    the same file at the same time, because `mlflow` started as soon as `/health` answered. A single
    process on a fresh database migrated cleanly. Compose now marks `app` healthy on `/ready`. Checked on
    new volumes under a separate project name: 0 restarts, 0 migration errors.
+6. CI run 2 failed with no jobs: the edit adding publish error reporting wrote a real line break inside
+   a quoted string, so `ci.yml` was not valid YAML, and it was pushed without being parsed. Replaced the
+   command with `paste -sd ' ' -`; checked with a YAML parse, `bash -n` and a stubbed failing push.
 
 ## Risks
 Small edge; laptop availability; instructor shifts unlike any calibrated period; retraining on a short
