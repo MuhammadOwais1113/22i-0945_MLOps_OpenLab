@@ -1,0 +1,46 @@
+name: ci
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -r requirements.txt dvc==3.67.1
+      - name: Reproduce data from the DVC remote
+        run: dvc pull && dvc status
+      - run: pytest -q
+  image:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t nvda-service:ci .
+      - name: Tests inside the image
+        run: docker run --rm nvda-service:ci pytest -q -p no:cacheprovider
+      - name: Offline smoke test
+        run: |
+          docker run -d --name smoke -e ROLL_NO=22i-0945 -e DATA_MODE=offline -p 8000:8000 nvda-service:ci
+          for i in $(seq 1 60); do curl -fs localhost:8000/ready && exit 0; sleep 2; done
+          docker logs smoke; exit 1
+      - name: Validate compose file
+        run: cp .env.example .env && docker compose config -q
+      - name: Publish versioned image to GHCR
+        if: github.event_name == 'push'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          for tag in "1.0.${GITHUB_RUN_NUMBER}" "sha-${GITHUB_SHA::12}" latest; do
+            docker tag nvda-service:ci "$IMAGE:$tag"
+            docker push "$IMAGE:$tag"
+          done
