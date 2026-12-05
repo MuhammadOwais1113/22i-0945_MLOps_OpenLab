@@ -15,3 +15,10 @@ Risks: little predictive signal in daily direction; malformed replay data; deadl
 training; duplicate submissions after restart; secrets leaking into Git or logs.
 
 ## Evolution
+
+- Data: two DVC snapshots (data-v1, data-v2); fixed the packaged remote path.
+- ML: compared logistic, random forest and boosting; chose strongly regularised logistic regression.
+- Gate: changed to compare with the incumbent only on rows it never saw (a test exposed the bias).
+- Agent: training moved after submission and into the background to protect deadlines.
+- State: isolated per session after reviewing how mock data would persist.
+- Verification: end-to-end run against the local mock; Docker and Slack checks run on the student PC.
