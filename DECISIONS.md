@@ -72,6 +72,9 @@ Airflow (not required; one process is enough), a model server separate from the 
 6. CI run 2 failed with no jobs: the edit adding publish error reporting wrote a real line break inside
    a quoted string, so `ci.yml` was not valid YAML, and it was pushed without being parsed. Replaced the
    command with `paste -sd ' ' -`; checked with a YAML parse, `bash -n` and a stubbed failing push.
+7. Commit `a0ef4f6` added `healthcheck: {disable: true}` to `mlflow` and `mock`, which already had a
+   `healthcheck` key, so `docker compose config` failed with "mapping key already defined". Removed the
+   two added lines, keeping the real healthchecks; `docker compose config -q` then passed.
 
 ## Risks
 Small edge; laptop availability; instructor shifts unlike any calibrated period; retraining on a short
